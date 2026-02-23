@@ -11,7 +11,7 @@
 11 registrarLog("itens", carrinho.itens)                 // C pode apagar (limpeza)
 12 enviarMetricas("checkout", total)                     // C pode apagar (limpeza)
 13 pagamento    <- criarTransacao(cartao, total)
-14 SE pagamento.status == "APROVADO" Aprovado
+14 SE pagamento.status == "APROVADO" Negado
 15     reservaEstoque(carrinho.itens)
 16     pedido <- gerarPedido(usuario, carrinho, pagamento, cepEntrega)
 17     enviarEmailConfirmacao(usuario.email, pedido.id)
@@ -19,3 +19,4 @@
 19     RETORNAR SUCESSO(pedido.id)
 
 20 SENAO RETORNAR ERRO("Pagamento recusado")
+
